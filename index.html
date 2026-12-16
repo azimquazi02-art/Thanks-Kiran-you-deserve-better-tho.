@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Year of Us, Kiranpreet 🤍</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1f1629 0%, #100c16 65%, #08060c 100%);
+      color: #f8f3fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      width: 100%;
+      max-width: 540px;
+      display: none;
+      text-align: center;
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .stage.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STAGE 1: GLOWING HEART */
+    .intro-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 200, 220, 0.18);
+      border-radius: 26px;
+      padding: 44px 26px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .heart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 12px 0 34px;
+      cursor: pointer;
+    }
+
+    .heart {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(135deg, #ff7eb3, #ff4d88);
+      transform: rotate(-45deg);
+      animation: heartbeat 1.5s infinite ease-in-out;
+      box-shadow: 0 0 35px rgba(255, 77, 136, 0.65);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(135deg, #ff7eb3, #ff4d88);
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -39px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: 0;
+      left: 39px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: rotate(-45deg) scale(1); }
+      25% { transform: rotate(-45deg) scale(1.1); }
+      45% { transform: rotate(-45deg) scale(0.98); }
+      65% { transform: rotate(-45deg) scale(1.08); }
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 600;
+      color: #ffe0ec;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: #d7c7de;
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff7eb3, #e64980);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(230, 73, 128, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(230, 73, 128, 0.55);
+    }
+
+    /* STAGE 2: PHOTO + LETTER */
+    .photo-frame {
+      background: #fff;
+      padding: 12px 12px 20px 12px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      transform: rotate(-1.5deg);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .photo-caption {
+      color: #3b2335;
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-top: 12px;
+      line-height: 1.45;
+    }
+
+    .letter-card {
+      background: rgba(255, 250, 252, 0.96);
+      color: #2f1d2a;
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: left;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .letter-card h2 {
+      color: #b8336a;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+
+    .letter-card p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      margin-bottom: 15px;
+    }
+
+    .letter-sign {
+      margin-top: 22px;
+      font-weight: 600;
+      color: #b8336a;
+    }
+
+    .footer-tag {
+      margin-top: 24px;
+      font-size: 0.92rem;
+      color: #e4bfd2;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STAGE 1: HEART INTRO -->
+  <div id="intro-stage" class="stage active">
+    <div class="intro-card">
+      <div class="heart-container" onclick="openLetter()">
+        <div class="heart"></div>
+      </div>
+      <h1>Happy One Year, Kiranpreet 🤍</h1>
+      <p class="subtitle">One whole year since we met, bbg.<br>I wrote everything honestly from my heart for you.</p>
+      <button class="btn" onclick="openLetter()">Open Your Letter 💌</button>
+    </div>
+  </div>
+
+  <!-- STAGE 2: PHOTO + LETTER -->
+  <div id="letter-stage" class="stage">
+    <div class="photo-frame">
+      <!-- CHANGE kiran.jpg BELOW TO HER EXACT PHOTO FILENAME ON GITHUB -->
+      <img src="kiran.jpg" alt="Kiranpreet" />
+      <div class="photo-caption">That warm sunlight, the floral suit, and that peaceful glow—you literally look like a fairy here, bbg ✨🤍</div>
+    </div>
+
+    <div class="letter-card">
+      <h2>Dear Kiranpreet,</h2>
+
+      <p>It honestly feels unreal that it’s already been a full year since we met. Before I say anything else, I want to start with pure gratitude. Thank you—truly, deeply thank you for being in my life, for your presence, and for staying by my side through so much over these last twelve months.</p>
+
+      <p>Look at that picture of you above—in that floral outfit with the golden sunlight falling on you, you literally look like a fairy, bbg. You have been like a safe corner for me, someone I can talk to freely and share everything with without holding back. I genuinely like you, I appreciate your warmth, and I’m thankful for every moment you listened to me, cared for me, and made my days feel a little lighter.</p>
+
+      <p>I also owe you a real, heartfelt apology. There were times I acted like the worst man toward you—times I lost my cool, said harsh or abusive things, and became toxic. A lot of that came out as a reaction to the hurt from your mistakes and everything that went wrong between us, but I’m still genuinely sorry for the way I spoke to you and for every time my words hurt you.</p>
+
+      <p>At the same time, because I respect you and never want to lie to you, I need to give you an honest reality check, bbg. Even though I care about you, I can’t forgive you for your past actions. The moments where trust and my privacy were broken left a mark that I can’t just erase, and the situation simply isn’t right for us to be in a relationship. Honestly, you deserve so much better than this monster I am—someone who can love you without all this baggage between us. I’m really sorry that I can’t be that person for you, and I never want to keep you hanging on false hope.</p>
+
+      <p>Please don’t think this means you don’t matter to me or that I want to walk out of your life—because I don’t. I still value you, I still care about your peace, and I don’t want to lose the bond we have. Sometimes two people aren’t meant to be in a relationship, but they’re still meant to be in each other’s lives.</p>
+
+      <p>It’s been a whole year now, and even if we can’t be lovers, I want our bond to last forever—or for as long as it possibly can. We can be the closest friends, Kiranpreet—people who keep things real, peaceful, and honest, who genuinely have each other’s backs, and who leave whatever comes next to the future. Thank you again for being in my life, bbg. Happy one year to us.</p>
+
+      <p class="letter-sign">Always here for you,<br>Your closest friend 🤍</p>
+    </div>
+
+    <p class="footer-tag">1 Year & Counting, Kiranpreet 🤍</p>
+  </div>
+
+  <script>
+    function openLetter() {
+      document.getElementById('intro-stage').classList.remove('active');
+      document.getElementById('letter-stage').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
